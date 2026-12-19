@@ -8,4 +8,4 @@ python main.py
 ```
 
 ## 👤 Author
-**Abu Sufian** — CSE Student, United International University
+**Abu Sufian** — CSE Student | Open Learner
