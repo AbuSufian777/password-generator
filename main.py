@@ -1,4 +1,4 @@
-import random
+import secrets
 import string
 
 def ask_yes_no(question):
@@ -16,7 +16,7 @@ def generate_password(length, use_upper, use_lower, use_digits, use_symbols):
         characters += "!@#$%^&*"
     if not characters:
         characters = string.ascii_letters
-    return "".join(random.choice(characters) for _ in range(length))
+    return "".join(secrets.choice(characters) for _ in range(length))
 
 def check_strength(password):
     score = 0
