@@ -5,18 +5,24 @@ def ask_yes_no(question):
     return input(question + " (y/n): ").strip().lower() == "y"
 
 def generate_password(length, use_upper, use_lower, use_digits, use_symbols):
-    characters = ""
+    groups = []
     if use_upper:
-        characters += string.ascii_uppercase
+        groups.append(string.ascii_uppercase)
     if use_lower:
-        characters += string.ascii_lowercase
+        groups.append(string.ascii_lowercase)
     if use_digits:
-        characters += string.digits
+        groups.append(string.digits)
     if use_symbols:
-        characters += "!@#$%^&*"
-    if not characters:
-        characters = string.ascii_letters
-    return "".join(secrets.choice(characters) for _ in range(length))
+        groups.append("!@#$%^&*")
+    if not groups:
+        groups = [string.ascii_letters]
+    if length < len(groups):
+        raise ValueError("length is too short for the selected character types")
+    characters = "".join(groups)
+    password_chars = [secrets.choice(group) for group in groups]
+    password_chars += [secrets.choice(characters) for _ in range(length - len(groups))]
+    secrets.SystemRandom().shuffle(password_chars)
+    return "".join(password_chars)
 
 def check_strength(password):
     score = 0
