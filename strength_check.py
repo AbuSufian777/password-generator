@@ -20,7 +20,8 @@ def has_sequence(password):
     sequences = ["abcdefghijklmnopqrstuvwxyz", "0123456789", "qwertyuiop", "asdfghjkl"]
     for sequence in sequences:
         for index in range(len(sequence) - 3):
-            if sequence[index:index + 4] in lowered:
+            part = sequence[index:index + 4]
+            if part in lowered or part[::-1] in lowered:
                 return True
     return False
 
