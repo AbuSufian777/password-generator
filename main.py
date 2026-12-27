@@ -5,6 +5,10 @@ def ask_yes_no(question):
     return input(question + " (y/n): ").strip().lower() == "y"
 
 def generate_password(length, use_upper, use_lower, use_digits, use_symbols):
+    if isinstance(length, bool) or not isinstance(length, int):
+        raise ValueError("length must be a whole number")
+    if length > 256:
+        raise ValueError("length should be at most 256")
     groups = []
     if use_upper:
         groups.append(string.ascii_uppercase)
@@ -48,8 +52,8 @@ def main():
     except ValueError:
         print("Please enter a number.")
         return
-    if length < 4:
-        print("Length should be at least 4.")
+    if length < 4 or length > 256:
+        print("Length should be between 4 and 256.")
         return
     password = generate_password(
         length,

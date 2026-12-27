@@ -18,6 +18,16 @@ class GeneratePasswordTest(unittest.TestCase):
         password = generate_password(10, False, False, True, False)
         self.assertTrue(all(c in string.digits for c in password))
 
+    def test_length_must_be_a_whole_number(self):
+        with self.assertRaises(ValueError):
+            generate_password(8.5, True, True, True, True)
+        with self.assertRaises(ValueError):
+            generate_password(True, True, True, True, True)
+
+    def test_length_too_long(self):
+        with self.assertRaises(ValueError):
+            generate_password(257, True, True, True, True)
+
     def test_length_too_short_for_selected_types(self):
         with self.assertRaises(ValueError):
             generate_password(3, True, True, True, True)
