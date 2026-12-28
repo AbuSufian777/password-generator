@@ -25,6 +25,8 @@ def test_sequence_and_repeat():
     assert "easy sequence" in check_strength("dcba4321A!")["problems"]
     assert "easy sequence" in check_strength("poiuytrewqA1!")["problems"]
     assert "repeated character" in check_strength("Moonnn42#Sky")["problems"]
+    assert "easy sequence" in check_strength("zxcv1234A!")["problems"]
+    assert "easy sequence" in check_strength("vbnm1234A!")["problems"]
 
 
 def test_invalid_input():

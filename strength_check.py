@@ -17,7 +17,7 @@ COMMON_PASSWORDS = {
 
 def has_sequence(password):
     lowered = password.lower()
-    sequences = ["abcdefghijklmnopqrstuvwxyz", "0123456789", "qwertyuiop", "asdfghjkl"]
+    sequences = ["abcdefghijklmnopqrstuvwxyz", "0123456789", "qwertyuiop", "asdfghjkl", "zxcvbnm"]
     for sequence in sequences:
         for index in range(len(sequence) - 3):
             part = sequence[index:index + 4]
