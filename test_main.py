@@ -1,7 +1,9 @@
 import string
 import unittest
 
-from main import generate_password
+from unittest.mock import patch
+
+from main import ask_yes_no, check_strength, generate_password
 
 
 class GeneratePasswordTest(unittest.TestCase):
@@ -31,6 +33,18 @@ class GeneratePasswordTest(unittest.TestCase):
     def test_length_too_short_for_selected_types(self):
         with self.assertRaises(ValueError):
             generate_password(3, True, True, True, True)
+
+
+class AskAndStrengthTest(unittest.TestCase):
+    def test_yes_word_counts_as_yes(self):
+        with patch("builtins.input", return_value=" Yes "):
+            self.assertTrue(ask_yes_no("Include digits?"))
+        with patch("builtins.input", return_value="no"):
+            self.assertFalse(ask_yes_no("Include digits?"))
+
+    def test_space_is_not_a_symbol(self):
+        self.assertEqual(check_strength("Abcdefghij1 "), "Medium")
+        self.assertEqual(check_strength("Abcdefghij1!"), "Strong")
 
 
 if __name__ == "__main__":

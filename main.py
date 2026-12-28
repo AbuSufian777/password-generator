@@ -2,7 +2,7 @@ import secrets
 import string
 
 def ask_yes_no(question):
-    return input(question + " (y/n): ").strip().lower() == "y"
+    return input(question + " (y/n): ").strip().lower() in ("y", "yes")
 
 def generate_password(length, use_upper, use_lower, use_digits, use_symbols):
     if isinstance(length, bool) or not isinstance(length, int):
@@ -38,7 +38,7 @@ def check_strength(password):
         score += 1
     if any(c.isdigit() for c in password):
         score += 1
-    if any(not c.isalnum() for c in password):
+    if any(c in string.punctuation for c in password):
         score += 1
     if score >= 5:
         return "Strong"
